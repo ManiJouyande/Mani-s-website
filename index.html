@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mani's Links</title>
+  <meta name="description" content="Mani's Links — a simple link landing page (English / فارسی)." />
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --maroon: #7B2A3B;
+      --navy:   #2A4B7B;
+      --bg:     #F8F9FA;
+      --text:   #222222;
+      --muted:  #666666;
+      --btn-radius: 12px;
+      --max-w: 720px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+    }
+
+    .card{
+      width:100%;
+      max-width:var(--max-w);
+      background:#fff;
+      border-radius:16px;
+      box-shadow:0 8px 30px rgba(20,20,20,0.06);
+      padding:30px;
+      text-align:center;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-align:left;
+    }
+
+    .avatar{
+      width:64px;
+      height:64px;
+      border-radius:12px;
+      background:linear-gradient(135deg,var(--maroon),var(--navy));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:700;
+      font-size:20px;
+      box-shadow:0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    h1{
+      margin:0;
+      font-size:20px;
+      line-height:1;
+    }
+    p.subtitle{ margin:0; color:var(--muted); font-size:13px; }
+
+    .controls{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+
+    .lang-btn{
+      background:transparent;
+      border:1px solid #e6e6e6;
+      padding:8px 12px;
+      border-radius:10px;
+      cursor:pointer;
+      font-size:13px;
+    }
+
+    .links{
+      margin-top:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+
+    .link-btn{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      text-decoration:none;
+      padding:14px 18px;
+      border-radius:var(--btn-radius);
+      box-shadow: 0 4px 14px rgba(40,40,40,0.04);
+      transition:transform .12s ease, box-shadow .12s ease;
+      border: 1px solid transparent;
+    }
+
+    .link-btn:hover{ transform:translateY(-4px); box-shadow:0 10px 30px rgba(30,30,30,0.06); }
+
+    .link-icon{
+      width:34px;
+      height:34px;
+      min-width:34px;
+      border-radius:8px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-weight:600;
+      font-size:16px;
+    }
+
+    /* specific styles */
+    .btn-maroon{ background:var(--maroon); border-color:rgba(123,42,59,0.9); }
+    .btn-navy{ background:var(--navy); border-color:rgba(42,75,123,0.9); }
+    .btn-doc{ background:linear-gradient(90deg,var(--navy),var(--maroon)); }
+
+    .link-text{
+      flex:1;
+      text-align:left;
+      color:white;
+      font-weight:600;
+    }
+    .link-desc{
+      font-size:12px;
+      color:rgba(255,255,255,0.9);
+      opacity:0.9;
+      margin-top:6px;
+      font-weight:500;
+      color:rgba(255,255,255,0.9);
+    }
+
+    /* footer */
+    .footer{
+      margin-top:18px;
+      font-size:13px;
+      color:var(--muted);
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      align-items:center;
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted);
+    }
+
+    /* RTL support */
+    [dir="rtl"] .brand{ text-align:right; }
+    [dir="rtl"] .link-text{ text-align:right; }
+
+    @media (max-width:520px){
+      .avatar{ width:56px; height:56px; font-size:18px }
+      .link-btn{ padding:12px 14px }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="page">
+    <div class="topbar">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">M</div>
+        <div>
+          <h1 id="title">Mani's Links</h1>
+          <p class="subtitle" id="subtitle">Connect with me</p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="lang-btn" id="toggleLang" aria-pressed="false">فارسی</button>
+      </div>
+    </div>
+
+    <div class="links" id="linksList">
+      <!-- LinkedIn 1 -->
+      <a class="link-btn btn-maroon" href="https://www.linkedin.com/in/mani-jouyandeh-open-2-work" target="_blank" rel="noopener" aria-label="LinkedIn profile 1">
+        <div class="link-icon" style="background:linear-gradient(180deg,var(--maroon),#5f1f2b)">
+          <!-- simple LinkedIn svg -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5z" fill="white"/><path d="M.5 8h4V24h-4zM8 8h3.84v2.2h.05c.54-1.02 1.86-2.1 3.83-2.1C20.24 8.1 22 10 22 13.38V24h-4v-9.02c0-2.15-.77-3.61-2.69-3.61-1.47 0-2.35.99-2.74 1.94-.14.34-.18.81-.18 1.28V24H8V8z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="li1-text">LinkedIn — Open to work</div>
+          <div class="link-desc" id="li1-desc">Professional profile</div>
+        </div>
+      </a>
+
+      <!-- LinkedIn 2 -->
+      <a class="link-btn btn-navy" href="https://www.linkedin.com/in/mani-jouyandeh-9512b0368" target="_blank" rel="noopener" aria-label="LinkedIn profile 2">
+        <div class="link-icon" style="background:linear-gradient(180deg,var(--navy),#1f3a5a)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1 4.98 2.12 4.98 3.5z" fill="white"/><path d="M.5 8h4V24h-4zM8 8h3.84v2.2h.05c.54-1.02 1.86-2.1 3.83-2.1C20.24 8.1 22 10 22 13.38V24h-4v-9.02c0-2.15-.77-3.61-2.69-3.61-1.47 0-2.35.99-2.74 1.94-.14.34-.18.81-.18 1.28V24H8V8z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="li2-text">LinkedIn — Secondary</div>
+          <div class="link-desc" id="li2-desc">Alternate profile</div>
+        </div>
+      </a>
+
+      <!-- WhatsApp -->
+      <a class="link-btn btn-maroon" href="https://wa.me/qr/6CKFRHQ4PS3YB1" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <div class="link-icon" style="background:linear-gradient(180deg,var(--maroon),#5f1f2b)">
+          <!-- whatsapp svg -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M20.5 3.5A10 10 0 1 0 24 12a9.9 9.9 0 0 0-3.5-8.5zM11.9 18.2c-1.1 0-2.2-.3-3.2-.8L6 18l1.5-2.4A7.6 7.6 0 0 1 6 12c0-3.8 3.2-7 7-7 1.9 0 3.7.7 5 2l-1 .9c-1-.9-2.3-1.4-3.8-1.4-3.4 0-6.1 2.8-6.1 6.1 0 1.6.6 3.1 1.6 4.2 0 0-.1.1-.1.2 0 .3.4.8.8.8 1 .2 2.1.4 3.2.4.5 0 .9-.2 1.1-.6.2-.3.2-.8-.1-1.1l-.6-.6c-.1-.1-.1-.2 0-.3.6-.3 1.3-.7 1.8-1.2.1-.1.2-.2.1-.4-.1-.1-.2-.1-.3 0-1.1.7-2.3 1.1-3.6 1.1z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="wa-text">WhatsApp</div>
+          <div class="link-desc" id="wa-desc">Open chat / QR</div>
+        </div>
+      </a>
+
+      <!-- Telegram -->
+      <a class="link-btn btn-navy" href="https://t.me/Mani_Jouyande" target="_blank" rel="noopener" aria-label="Telegram">
+        <div class="link-icon" style="background:linear-gradient(180deg,var(--navy),#1f3a5a)">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 16.2l-.4 3 2.7-1.8 6.2 4.6c1 .6 2-.2 1.7-1.3L19.1 4.4c-.3-1.3-1.5-1.4-2.1-.7L3.9 14.5c-1.1.9-.4 2.3 1 1.8L9.5 16.2z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="tg-text">Telegram</div>
+          <div class="link-desc" id="tg-desc">Channel / Message</div>
+        </div>
+      </a>
+
+      <!-- Instagram -->
+      <a class="link-btn btn-maroon" href="https://www.instagram.com/mani_jouyande" target="_blank" rel="noopener" aria-label="Instagram">
+        <div class="link-icon" style="background:linear-gradient(90deg,var(--maroon),var(--navy))">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M7 2h10a5 5 0 0 1 5 5v10a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5V7a5 5 0 0 1 5-5zm5 6.1A4.9 4.9 0 1 0 16.9 13 4.9 4.9 0 0 0 12 8.1zM18.5 5.6a1.2 1.2 0 1 1-1.2-1.2 1.2 1.2 0 0 1 1.2 1.2z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="ig-text">Instagram</div>
+          <div class="link-desc" id="ig-desc">@mani_jouyande</div>
+        </div>
+      </a>
+
+      <!-- Resume English -->
+      <a class="link-btn btn-doc" href="https://drive.google.com/file/d/1ZBnJ-FXqlfbrxwKz28SdA4mtYrF9xiov/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Resume English">
+        <div class="link-icon" style="background:linear-gradient(90deg,#2A4B7B,#7B2A3B)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="res-en-text">Resume — English</div>
+          <div class="link-desc" id="res-en-desc">View / download (PDF)</div>
+        </div>
+      </a>
+
+      <!-- Resume Persian -->
+      <a class="link-btn btn-doc" href="https://drive.google.com/file/d/1jPggj7C9phZZeYaKOHwttp-KX7EchEQn/view?usp=drive_link" target="_blank" rel="noopener" aria-label="Resume Persian">
+        <div class="link-icon" style="background:linear-gradient(90deg,#7B2A3B,#2A4B7B)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M6 2h8l4 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="white"/></svg>
+        </div>
+        <div>
+          <div class="link-text" id="res-fa-text">رزومه — فارسی</div>
+          <div class="link-desc" id="res-fa-desc">مشاهده / دانلود (PDF)</div>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="footer">
+      <div class="small" id="madeby">Made by Mani</div>
+      <div class="small" id="langnote">English</div>
+    </div>
+  </div>
+
+  <script>
+    // Text content for EN and FA
+    const TEXTS = {
+      en: {
+        title: "Mani's Links",
+        subtitle: "Connect with me",
+        li1_text: "LinkedIn — Open to work",
+        li1_desc: "Professional profile",
+        li2_text: "LinkedIn — Secondary",
+        li2_desc: "Alternate profile",
+        wa_text: "WhatsApp",
+        wa_desc: "Open chat / QR",
+        tg_text: "Telegram",
+        tg_desc: "Channel / Message",
+        ig_text: "Instagram",
+        ig_desc: "@mani_jouyande",
+        res_en_text: "Resume — English",
+        res_en_desc: "View / download (PDF)",
+        res_fa_text: "Resume — Persian",
+        res_fa_desc: "View / download (PDF)",
+        madeby: "Made by Mani",
+        langnote: "English",
+        langBtn: "فارسی"
+      },
+      fa: {
+        title: "لینک‌های مانی",
+        subtitle: "با من در ارتباط باش",
+        li1_text: "لینکدین — (Open to work)",
+        li1_desc: "پروفایل حرفه‌ای",
+        li2_text: "لینکدین — (ثانویه)",
+        li2_desc: "پروفایل جایگزین",
+        wa_text: "واتساپ",
+        wa_desc: "چت / QR",
+        tg_text: "تلگرام",
+        tg_desc: "کانال / پیام",
+        ig_text: "اینستاگرام",
+        ig_desc: "@mani_jouyande",
+        res_en_text: "رزومه — انگلیسی",
+        res_en_desc: "مشاهده / دانلود (PDF)",
+        res_fa_text: "رزومه — فارسی",
+        res_fa_desc: "مشاهده / دانلود (PDF)",
+        madeby: "ساخته شده توسط مانی",
+        langnote: "فارسی",
+        langBtn: "English"
+      }
+    };
+
+    const toggle = document.getElementById('toggleLang');
+    const page = document.getElementById('page');
+
+    let current = 'en';
+
+    function applyLang(lang){
+      const t = TEXTS[lang];
+      document.documentElement.lang = (lang === 'fa') ? 'fa' : 'en';
+      document.getElementById('title').textContent = t.title;
+      document.getElementById('subtitle').textContent = t.subtitle;
+      document.getElementById('li1-text').textContent = t.li1_text;
+      document.getElementById('li1-desc').textContent = t.li1_desc;
+      document.getElementById('li2-text').textContent = t.li2_text;
+      document.getElementById('li2-desc').textContent = t.li2_desc;
+      document.getElementById('wa-text').textContent = t.wa_text;
+      document.getElementById('wa-desc').textContent = t.wa_desc;
+      document.getElementById('tg-text').textContent = t.tg_text;
+      document.getElementById('tg-desc').textContent = t.tg_desc;
+      document.getElementById('ig-text').textContent = t.ig_text;
+      document.getElementById('ig-desc').textContent = t.ig_desc;
+      document.getElementById('res-en-text').textContent = t.res_en_text;
+      document.getElementById('res-en-desc').textContent = t.res_en_desc;
+      document.getElementById('res-fa-text').textContent = t.res_fa_text;
+      document.getElementById('res-fa-desc').textContent = t.res_fa_desc;
+      document.getElementById('madeby').textContent = t.madeby;
+      document.getElementById('langnote').textContent = t.langnote;
+      toggle.textContent = t.langBtn;
+
+      // direction
+      if(lang === 'fa'){
+        document.documentElement.dir = "rtl";
+        page.setAttribute('dir','rtl');
+      } else {
+        document.documentElement.dir = "ltr";
+        page.setAttribute('dir','ltr');
+      }
+      current = lang;
+      toggle.setAttribute('aria-pressed', String(lang === 'fa'));
+    }
+
+    toggle.addEventListener('click', ()=>{
+      applyLang(current === 'en' ? 'fa' : 'en');
+    });
+
+    // init
+    applyLang('en');
+  </script>
+</body>
+</html>
